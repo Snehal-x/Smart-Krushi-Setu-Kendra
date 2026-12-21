@@ -1,373 +1,365 @@
 
 import { useState } from "react";
+import Register from "./Register";
+import Login from "./Login";
 import "./App.css";
 
-const shop = {
-  name: "आपले सरकार सेवा केंद्र",
-  business: "गुरुकृपा मल्टीसर्व्हिसेस",
-  address: "पिंपरी",
-  mobile: " 8830423938 ",
-  upiId: "9403697769-1@okbizaxis",
-};
-
-const schemes = [
-  {
-    name: "कृषी यांत्रिकीकरण योजना",
-    description: "शेतीच्या यंत्रसामग्रीसाठी योजनेची माहिती.",
-    documents: ["ओळखपत्र", "शेतीचा पुरावा", "योजनेनुसार इतर कागदपत्रे"],
-  },
-  {
-    name: "ठिबक सिंचन योजना",
-    description: "ठिबक सिंचन योजनेची माहिती.",
-    documents: ["ओळखपत्र", "शेतीचा पुरावा", "लागू योजनेची कागदपत्रे"],
-  },
-  {
-    name: "पीक विमा योजना",
-    description: "पीक विमा योजनेची माहिती व मार्गदर्शन.",
-    documents: ["ओळखपत्र", "शेतीचा तपशील", "योजनेनुसार आवश्यक कागदपत्रे"],
-  },
-];
-
-const certificates = [
-  {
-    name: "जात प्रमाणपत्र",
-    documents: ["ओळखपत्र", "पत्त्याचा पुरावा", "जात सिद्ध करणारे संबंधित पुरावे"],
-  },
-  {
-    name: "उत्पन्न प्रमाणपत्र",
-    documents: ["ओळखपत्र", "पत्त्याचा पुरावा", "उत्पन्नासंबंधी पुरावे"],
-  },
-  {
-    name: "रहिवासी प्रमाणपत्र",
-    documents: ["ओळखपत्र", "रहिवासाचा पुरावा", "लागू नियमांनुसार इतर कागदपत्रे"],
-  },
-  {
-    name: "नॉन-क्रीमी लेयर प्रमाणपत्र",
-    documents: ["जात प्रमाणपत्रासंबंधी पुरावे", "उत्पन्नाचे पुरावे", "लागू नियमांनुसार इतर कागदपत्रे"],
-  },
-];
-
-const animalFeeds = [
-  {
-    name: "गाईचे पशुखाद्य",
-    type: "गाईंसाठी",
-    size: "गोणीचे वजन: दुकानात तपासा",
-    price: "किंमत: दुकानात तपासा",
-    emoji: "🐄",
-    description: "गाईंसाठी उपलब्ध पशुखाद्याची माहिती.",
-  },
-];
-
 function App() {
-  const [search, setSearch] = useState("");
-  const [selected, setSelected] = useState(null);
+  const [showRegister, setShowRegister] = useState(false);
+const [showLogin, setShowLogin] = useState(false);
+  const services = [
+    {
+      icon: "🌾",
+      title: "सरकारी योजना",
+      desc: "शेतकऱ्यांसाठी सरकारी योजनांची माहिती",
+      link: "#schemes",
+    },
+    {
+      icon: "📄",
+      title: "प्रमाणपत्र सेवा",
+      desc: "विविध प्रमाणपत्रांची माहिती व सेवा",
+      link: "#certificates",
+    },
+    {
+      icon: "🐄",
+      title: "गाईचे पशुखाद्य",
+      desc: "किंमत, उपलब्ध स्टॉक आणि बुकिंग",
+      link: "#feed",
+    },
+    {
+      icon: "🔥",
+      title: "गॅस सेवा",
+      desc: "गॅस बुकिंग आणि अधिकृत माहिती",
+      link: "#gas",
+    },
+  ];
 
-  const filteredSchemes = schemes.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const filteredCertificates = certificates.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const filteredFeeds = animalFeeds.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase())
-  );
-
+  // ग्राहक नोंदणी पेज
+  if (showRegister) {
+    return (
+      <Register onBack={() => setShowRegister(false)} />
+    );
+  }
+// Login Page
+if (showLogin) {
   return (
-    <div className="app">
+    <Login
+      onBack={() => setShowLogin(false)}
+      onRegister={() => {
+        setShowLogin(false);
+        setShowRegister(true);
+      }}
+    />
+  );
+}
+  return (
+    <div className="website">
+
+      {/* NAVBAR */}
       <header className="navbar">
-        <a className="brand" href="#home">
-          <span className="brand-icon">🏛️</span>
-          <span>
-            <strong>{shop.name}</strong>
-            <small>{shop.business}</small>
-          </span>
-        </a>
+
+        <div className="logo">
+          🌱 स्मार्ट कृषी सेतू केंद्र
+        </div>
 
         <nav>
           <a href="#home">मुख्यपृष्ठ</a>
-          <a href="#schemes">सरकारी योजना</a>
+          <a href="#schemes">योजना</a>
           <a href="#certificates">प्रमाणपत्रे</a>
-          <a href="#feed">गाईचे पशुखाद्य</a>
-          <a href="#payment">UPI पेमेंट</a>
+          <a href="#feed">पशुखाद्य</a>
+          <a href="#gas">गॅस सेवा</a>
+          <a href="#contact">संपर्क</a>
         </nav>
+
+        <select className="language-select" defaultValue="mr">
+          <option value="mr">मराठी</option>
+          <option value="hi">हिंदी</option>
+          <option value="en">English</option>
+        </select>
+
+        <button onClick={() => setShowRegister(true)}>
+          ग्राहक नोंदणी
+        </button>
+
+        <button
+  className="login-btn"
+  onClick={() => setShowLogin(true)}
+>
+  लॉगिन
+</button>
+
       </header>
 
-      <main>
-        <section className="hero" id="home">
-          <div className="hero-content">
-            <span className="eyebrow">आपली सेवा, आपल्या गावात</span>
-            <h1>
-              {shop.name}
-              <br />
-              <span>{shop.business}</span>
-            </h1>
-            <p>
-              सरकारी योजनांची माहिती, प्रमाणपत्रांसाठी
-              कागदपत्रांचे मार्गदर्शन आणि गाईच्या पशुखाद्याची
-              माहिती एकाच ठिकाणी.
-            </p>
+      {/* HOME */}
+      <section className="hero" id="home">
 
-            <div className="hero-actions">
-              <a className="primary-btn" href="#schemes">
-                सरकारी सेवा पहा
-              </a>
-              <a className="secondary-btn" href="#feed">
-                गाईचे पशुखाद्य पहा
-              </a>
-            </div>
+        <div className="hero-content">
 
-            <p className="address">📍 {shop.address}</p>
+          <p className="welcome">🌱 आपले स्वागत आहे!</p>
+
+          <h1>आपले सरकार सेवा केंद्र</h1>
+
+          <h2>गुरुकृपा मल्टीसर्व्हिसेस</h2>
+
+          <p className="location">📍 पिंपरी</p>
+
+          <h3>शेतकऱ्यांचा डिजिटल साथीदार</h3>
+
+          <p>
+            सरकारी योजना, प्रमाणपत्रे, गॅस सेवा
+            आणि शेतीविषयक सुविधा आता एकाच ठिकाणी.
+          </p>
+
+          <a href="#services" className="explore-btn">
+            आमच्या सेवा पहा →
+          </a>
+
+        </div>
+
+        <div className="hero-image">
+
+          <img
+            src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=1200&auto=format&fit=crop"
+            alt="हिरवीगार शेती आणि निसर्ग"
+          />
+
+          <div className="image-text">
+            <h2>🌱 स्मार्ट कृषी सेतू केंद्र</h2>
+            <p>शेतकरी, ग्राहक आणि डिजिटल सेवांचा सेतू</p>
           </div>
 
-          <div className="hero-illustration">
-            <span>🏛️</span>
-            <span>🌾</span>
-            <span>🐄</span>
-            <p>सरकारी सेवा • गाईचे पशुखाद्य • UPI</p>
-          </div>
-        </section>
+        </div>
 
-        <section className="quick-services">
-          <a href="#schemes" className="quick-card">
+      </section>
+
+      {/* SERVICES */}
+      <section className="services" id="services">
+
+        <h2>🌱 आमच्या सेवा 🌱</h2>
+
+        <div className="service-container">
+
+          {services.map((service, index) => (
+            <a
+              href={service.link}
+              className="service-card"
+              key={index}
+            >
+              <span>{service.icon}</span>
+              <h3>{service.title}</h3>
+              <p>{service.desc}</p>
+              <b>अधिक माहिती →</b>
+            </a>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* GOVERNMENT SCHEMES */}
+      <section className="services" id="schemes">
+
+        <h2>🌾 शेतकऱ्यांसाठी सरकारी योजना</h2>
+
+        <p>शासकीय योजनांची माहिती आणि आवश्यक कागदपत्रे</p>
+
+        <div className="service-container">
+
+          <div className="service-card">
+            <span>🚜</span>
+            <h3>कृषी यांत्रिकीकरण योजना</h3>
+            <p>शेतीसाठी आधुनिक यंत्रसामग्रीसंबंधी योजनेची माहिती.</p>
+            <b>अधिक माहिती →</b>
+          </div>
+
+          <div className="service-card">
+            <span>💧</span>
+            <h3>ठिबक सिंचन योजना</h3>
+            <p>पाण्याची बचत आणि आधुनिक सिंचन पद्धतीसंबंधी माहिती.</p>
+            <b>अधिक माहिती →</b>
+          </div>
+
+          <div className="service-card">
             <span>🌱</span>
-            <strong>सरकारी योजना</strong>
-            <small>योजनांची माहिती</small>
-          </a>
-
-          <a href="#certificates" className="quick-card">
-            <span>📄</span>
-            <strong>प्रमाणपत्रे</strong>
-            <small>कागदपत्रांची यादी</small>
-          </a>
-
-          <a href="#feed" className="quick-card">
-            <span>🐄</span>
-            <strong>गाईचे पशुखाद्य</strong>
-            <small>माहिती आणि किंमत</small>
-          </a>
-
-          <a href="#payment" className="quick-card">
-            <span>📱</span>
-            <strong>UPI पेमेंट</strong>
-            <small>QR कोड</small>
-          </a>
-        </section>
-
-        <section className="content-section" id="schemes">
-          <div className="section-heading">
-            <span className="eyebrow">शेतकऱ्यांसाठी</span>
-            <h2>सरकारी योजना</h2>
-            <p>योजना निवडून प्राथमिक माहिती आणि कागदपत्रे पहा.</p>
+            <h3>पीक विमा योजना</h3>
+            <p>पीक विमा योजनेची माहिती आणि अर्ज प्रक्रियेची मदत.</p>
+            <b>अधिक माहिती →</b>
           </div>
 
-          <SearchBox search={search} setSearch={setSearch} />
-
-          <div className="card-grid">
-            {filteredSchemes.map((item) => (
-              <article className="info-card" key={item.name}>
-                <span className="card-icon">🌱</span>
-                <h3>{item.name}</h3>
-                <p>{item.description}</p>
-                <button
-                  className="text-btn"
-                  onClick={() => setSelected(item)}
-                >
-                  कागदपत्रे पहा →
-                </button>
-              </article>
-            ))}
-            {filteredSchemes.length === 0 && (
-              <p>योजना सापडली नाही.</p>
-            )}
-          </div>
-        </section>
-
-        <section className="content-section alternate" id="certificates">
-          <div className="section-heading">
-            <span className="eyebrow">नागरिकांसाठी</span>
-            <h2>प्रमाणपत्र सेवा</h2>
-            <p>प्रमाणपत्रांसाठी आवश्यक कागदपत्रांची प्राथमिक माहिती.</p>
+          <div className="service-card">
+            <span>🌾</span>
+            <h3>पीएम किसान योजना</h3>
+            <p>योजनेची पात्रता आणि अर्जासंबंधी माहिती.</p>
+            <b>अधिक माहिती →</b>
           </div>
 
-          <div className="card-grid">
-            {filteredCertificates.map((item) => (
-              <article className="info-card" key={item.name}>
-                <span className="card-icon">📄</span>
-                <h3>{item.name}</h3>
-                <p>कागदपत्रांची यादी पाहण्यासाठी खाली क्लिक करा.</p>
-                <button
-                  className="text-btn"
-                  onClick={() => setSelected(item)}
-                >
-                  कागदपत्रे पहा →
-                </button>
-              </article>
-            ))}
-            {filteredCertificates.length === 0 && (
-              <p>प्रमाणपत्र सापडले नाही.</p>
-            )}
+          <div className="service-card">
+            <span>🌿</span>
+            <h3>मृदा आरोग्य पत्रिका</h3>
+            <p>माती परीक्षण आणि मृदा आरोग्य पत्रिकेची माहिती.</p>
+            <b>अधिक माहिती →</b>
           </div>
 
-          <p className="notice">
-            ही प्राथमिक माहिती आहे. अंतिम कागदपत्रांची यादी
-            अधिकृत पोर्टलवर तपासावी.
-          </p>
-        </section>
-
-        <section className="content-section" id="feed">
-          <div className="section-heading">
-            <span className="eyebrow">{shop.business}</span>
-            <h2>गाईचे पशुखाद्य</h2>
-            <p>
-              आपल्या दुकानात उपलब्ध गाईच्या पशुखाद्याची माहिती
-              आणि किंमत येथे पाहा.
-            </p>
+          <div className="service-card">
+            <span>🏦</span>
+            <h3>किसान क्रेडिट कार्ड</h3>
+            <p>शेतकऱ्यांसाठी किसान क्रेडिट कार्डची माहिती.</p>
+            <b>अधिक माहिती →</b>
           </div>
 
-          <div className="feed-grid">
-            {filteredFeeds.map((item) => (
-              <article className="feed-card" key={item.name}>
-                <div className="feed-image">{item.emoji}</div>
-                <div className="feed-details">
-                  <span className="feed-type">{item.type}</span>
+        </div>
+
+      </section>
+
+      {/* CERTIFICATES */}
+      <section className="services" id="certificates">
+
+        <h2>📄 प्रमाणपत्र सेवा</h2>
+
+        <p>प्रमाणपत्र निवडा आणि आवश्यक कागदपत्रांची माहिती पाहा.</p>
+
+        {(() => {
+          const certificates = [
+            {
+              name: "जात प्रमाणपत्र",
+              icon: "📄",
+              docs: ["आधार कार्ड", "रेशन कार्ड", "शाळा सोडल्याचा दाखला", "जात पुरावा"]
+            },
+            {
+              name: "उत्पन्न प्रमाणपत्र",
+              icon: "💰",
+              docs: ["आधार कार्ड", "रेशन कार्ड", "उत्पन्नाचा पुरावा", "रहिवासी पुरावा"]
+            },
+            {
+              name: "रहिवासी प्रमाणपत्र",
+              icon: "🏠",
+              docs: ["आधार कार्ड", "रेशन कार्ड", "वीज बिल किंवा रहिवासाचा पुरावा"]
+            },
+            {
+              name: "नॉन-क्रीमी लेयर प्रमाणपत्र",
+              icon: "📑",
+              docs: ["आधार कार्ड", "जात प्रमाणपत्र", "उत्पन्नाचा पुरावा", "कुटुंबाचा तपशील"]
+            },
+            {
+              name: "शेतकरी प्रमाणपत्र",
+              icon: "🌾",
+              docs: ["आधार कार्ड", "7/12 उतारा", "8-अ उतारा", "रहिवासी पुरावा"]
+            },
+            {
+              name: "अल्पभूधारक शेतकरी प्रमाणपत्र",
+              icon: "🚜",
+              docs: ["आधार कार्ड", "7/12 उतारा", "8-अ उतारा", "जमिनीचा तपशील"]
+            },
+            {
+              name: "शेती उत्पन्न प्रमाणपत्र",
+              icon: "🌱",
+              docs: ["आधार कार्ड", "7/12 उतारा", "8-अ उतारा", "शेती उत्पन्नाचा पुरावा"]
+            }
+          ];
+
+          return (
+            <div className="service-container">
+
+              {certificates.map((item, index) => (
+                <div className="service-card" key={index}>
+
+                  <span>{item.icon}</span>
+
                   <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-                  <p>{item.size}</p>
-                  <strong className="feed-price">{item.price}</strong>
+
+                  <p>
+                    आवश्यक कागदपत्रांची यादी पाहण्यासाठी खाली क्लिक करा.
+                  </p>
+
+                  <details>
+                    <summary>📂 कागदपत्रे पाहा</summary>
+
+                    <ul>
+                      {item.docs.map((doc, i) => (
+                        <li key={i}>{doc}</li>
+                      ))}
+                    </ul>
+
+                  </details>
+
                 </div>
-              </article>
-            ))}
-            {filteredFeeds.length === 0 && (
-              <p>पशुखाद्य सापडले नाही.</p>
-            )}
-          </div>
+              ))}
 
-          <p className="notice">
-            प्रत्यक्ष किंमत, ब्रँड आणि गोणीचे वजन मिळाल्यावर
-            या विभागात अपडेट करा. हा विभाग फक्त माहितीसाठी आहे.
-          </p>
-        </section>
-
-        <section className="payment-section" id="payment">
-          <div className="payment-copy">
-            <span className="eyebrow">डिजिटल पेमेंट</span>
-            <h2>UPI / QR Code Payment</h2>
-            <p>
-              दुकानाचा अधिकृत QR कोड स्कॅन करून UPI ॲपमधून
-              पेमेंट करता येईल.
-            </p>
-
-            <div className="upi-details">
-              <span>दुकानाचे नाव</span>
-              <strong>{shop.business}</strong>
-              <span>UPI ID</span>
-              <strong>{shop.upiId}</strong>
             </div>
+          );
+        })()}
 
-            <p className="notice">
-              पेमेंट करण्यापूर्वी प्राप्तकर्त्याचे नाव व रक्कम तपासा.
-              व्यवहार यशस्वी झाल्याची खात्री UPI ॲपमध्ये करा.
-            </p>
-          </div>
+        <p>
+          टीप: कागदपत्रांची यादी प्राथमिक माहितीसाठी आहे.
+          प्रत्यक्ष आवश्यक कागदपत्रे प्रमाणपत्राच्या प्रकारानुसार
+          आणि सरकारी नियमांनुसार बदलू शकतात.
+        </p>
 
-          <div className="qr-card">
-            <img
-              src="/upi-qr.png"
-              alt="दुकानाचा UPI QR कोड"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
-            />
-            <div className="qr-placeholder">
-          
-            </div>
-            <p>UPI ॲप उघडा आणि QR कोड स्कॅन करा.</p>
-          </div>
-        </section>
+      </section>
 
-        <section className="contact-section" id="contact">
-          <span className="eyebrow">आमच्याशी संपर्क साधा</span>
-          <h2>{shop.business}</h2>
-          <p>🏛️ {shop.name}</p>
-          <p>📍 {shop.address}</p>
-          <p>📞 {shop.mobile}</p>
-        </section>
-      </main>
+      {/* COW FEED */}
+      <section className="about" id="feed">
 
-      <footer className="footer">
-        <strong>{shop.name} – {shop.business}</strong>
-        <p>{shop.address}</p>
-        <small>
-          ही वेबसाइट माहिती व मार्गदर्शनासाठी आहे.
-          प्रमाणपत्र जारी करण्याचा अधिकार संबंधित शासकीय विभागाचा आहे.
-        </small>
+        <h2>🐄 गाईचे पशुखाद्य</h2>
+
+        <p>
+          पशुखाद्याची किंमत आणि उपलब्ध स्टॉक पाहून
+          ग्राहकांना ऑनलाइन बुकिंग करता येईल.
+        </p>
+
+      </section>
+
+      {/* GAS */}
+      <section className="services" id="gas">
+
+        <h2>🔥 गॅस सेवा</h2>
+
+        <p>गॅस कनेक्शन आणि अधिकृत बुकिंगची माहिती.</p>
+
+      </section>
+
+      {/* ABOUT */}
+      <section className="about">
+
+        <h2>आमच्याबद्दल</h2>
+
+        <p>
+          आपले सरकार सेवा केंद्र - गुरुकृपा मल्टीसर्व्हिसेस,
+          पिंपरी येथे ग्राहकांना डिजिटल सेवा आणि शेतकऱ्यांना
+          आवश्यक माहिती एकाच ठिकाणी उपलब्ध करून देण्याचा
+          आमचा प्रयत्न आहे.
+        </p>
+
+      </section>
+
+      {/* CONTACT */}
+      <section className="contact" id="contact">
+
+        <h2>संपर्क करा</h2>
+
+        <h3>आपले सरकार सेवा केंद्र</h3>
+        <h3>गुरुकृपा मल्टीसर्व्हिसेस</h3>
+
+        <p>📍 पिंपरी</p>
+        <p>📞 8830423938</p>
+
+      </section>
+
+      {/* FOOTER */}
+      <footer>
+
+        <h3>🌱 SMART KRUSHI SETU KENDRA</h3>
+
+        <p>शेतकरी, ग्राहक आणि डिजिटल सेवांचा सेतू.</p>
+
+        <p>॥ जय जवान जय किसान ॥</p>
+
+        <p>© 2026 Gurukrupa Multiservices</p>
+
       </footer>
 
-      {selected && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              className="modal-close"
-              onClick={() => setSelected(null)}
-              aria-label="बंद करा"
-            >
-              ×
-            </button>
-
-            <span className="eyebrow">आवश्यक कागदपत्रे</span>
-            <h2>{selected.name}</h2>
-            <ul>
-              {selected.documents.map((document) => (
-                <li key={document}>{document}</li>
-              ))}
-            </ul>
-
-            <p className="notice">
-              अर्ज करण्यापूर्वी अधिकृत पोर्टलवर अंतिम यादी तपासा.
-            </p>
-
-            <button
-              className="primary-btn"
-              onClick={() => setSelected(null)}
-            >
-              ठीक आहे
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function SearchBox({ search, setSearch }) {
-  return (
-    <div className="search-box">
-      <span>🔍</span>
-      <input
-        type="search"
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        placeholder="योजना किंवा प्रमाणपत्र शोधा..."
-        aria-label="योजना किंवा प्रमाणपत्र शोधा"
-      />
-      {search && (
-        <button onClick={() => setSearch("")}>पुसून टाका</button>
-      )}
     </div>
   );
 }
 
 export default App;
-
-
-
